@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: jobstream
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: https://github.com/JuB3ll3c/homelab-gitops.git
+    targetRevision: main
+    path: apps/jobstream
+    helm:
+      releaseName: jobstream
+      valueFiles:
+        - values.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: jobstream
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
