@@ -18,7 +18,7 @@ spec:
       containers:
         - name: backend
           image: ghcr.io/jub3ll3c/jobstream-backend:latest
-          imagePullPolicy: Never
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           envFrom:
