@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: jobstream-frontend:latest
+          image: ghcr.io/jub3ll3c/jobstream-frontend:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 8080
