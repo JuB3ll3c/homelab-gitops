@@ -3,11 +3,13 @@ kind: Service
 metadata:
   name: backend
   namespace: jobstream
+  labels:
+    app: backend
 spec:
   type: ClusterIP
   selector:
     app: backend
   ports:
-    - port: 8080
-      name: backend
+    - name: backend
+      port: 8080
       targetPort: 8080
