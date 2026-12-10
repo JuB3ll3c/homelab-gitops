@@ -10,5 +10,5 @@ spec:
       app: backend
   endpoints:
     - port: backend
-      path: /actuator/prometheus
+      path: /api/actuator/prometheus
       interval: 30s
