@@ -9,4 +9,5 @@ spec:
     app: backend
   ports:
     - port: 8080
+      name: backend
       targetPort: 8080
