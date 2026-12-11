@@ -4,6 +4,9 @@ loki:
   auth_enabled: false
   commonConfig:
     replication_factor: 1
+  storage:
+    type: filesystem
+    use_thanos_objstore: false
   schemaConfig:
     configs:
       - from: "2024-04-01"
@@ -13,8 +16,6 @@ loki:
         index:
           prefix: loki_index_
           period: 24h
-  storage:
-    type: filesystem
   limits_config:
     retention_period: 168h
   compactor:
