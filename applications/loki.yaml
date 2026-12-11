@@ -8,16 +8,13 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
-  sources:
-    - repoURL: https://grafana-community.github.io/helm-charts
-      chart: loki
-      targetRevision: "21.6.5"
-      helm:
-        valueFiles:
-          - $values/monitoring/loki/values.yaml
-    - repoURL: https://github.com/JuB3ll3c/homelab-gitops.git
-      targetRevision: main
-      ref: values
+  source:
+    repoURL: https://grafana-community.github.io/helm-charts
+    chart: loki
+    targetRevision: "21.6.5"
+    helm:
+      valueFiles:
+        - values.yaml
   syncPolicy:
     automated:
       selfHeal: true
