@@ -1,0 +1,9 @@
+apiVersion: v2
+name: loki
+description: Wrapper chart for Grafana Loki
+type: application
+version: 1.0.0
+dependencies:
+  - name: loki
+    version: "22.0.1"
+    repository: "https://grafana-community.github.io/helm-charts"
