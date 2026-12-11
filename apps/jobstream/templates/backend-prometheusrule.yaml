@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: jobstream-backend
+  labels:
+    release: monitoring-k3s
+spec:
+  groups:
+    - name: jobstream.backend
+      rules:
+        - alert: JobStreamBackendMetricsUnavailable
+          expr: |
+            (max(up{namespace="jobstream", service="backend"}) == 0)
+            or absent(up{namespace="jobstream", service="backend"})
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Prometheus ne reçoit plus les métriques du backend JobStream"
