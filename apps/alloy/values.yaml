@@ -1,0 +1,47 @@
+alloy:
+  crds:
+    create: false
+  controller:
+    type: deployment
+    replicas: 1
+  alloy:
+    configMap:
+      content: |-
+        discovery.kubernetes "backend" {
+          role = "pod"
+          namespaces {
+            names = ["jobstream"]
+          }
+          selectors {
+            role  = "pod"
+            label = "app=backend"
+          }
+        }
+
+        discovery.relabel "backend" {
+          targets = discovery.kubernetes.backend.targets
+
+          rule {
+            source_labels = ["__meta_kubernetes_namespace"]
+            target_label  = "namespace"
+          }
+          rule {
+            source_labels = ["__meta_kubernetes_pod_label_app"]
+            target_label  = "app"
+          }
+          rule {
+            source_labels = ["__meta_kubernetes_pod_container_name"]
+            target_label  = "container"
+          }
+        }
+
+        loki.source.kubernetes "backend" {
+          targets    = discovery.relabel.backend.output
+          forward_to = [loki.write.local.receiver]
+        }
+
+        loki.write "local" {
+          endpoint {
+            url = "http://loki-k3s-gateway.monitoring.svc.cluster.local/loki/api/v1/push"
+          }
+        }
