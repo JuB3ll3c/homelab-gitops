@@ -2,3 +2,13 @@ database:
   host: db
   port: 5432
   name: jobstream
+
+backend:
+  image:
+    repository: ghcr.io/jub3ll3c/jobstream-backend
+    tag: latest
+
+frontend:
+  image:
+    repository: ghcr.io/jub3ll3c/jobstream-frontend
+    tag: latest

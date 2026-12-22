@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/jub3ll3c/jobstream-backend:latest
+          image: {{ printf "%s:%s" .Values.backend.image.repository .Values.backend.image.tag | quote }}
           imagePullPolicy: Always
           ports:
             - containerPort: 8080
