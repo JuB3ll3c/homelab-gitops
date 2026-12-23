@@ -1,39 +1,44 @@
-alertmanager:
-  enabled: false
+kube-prometheus-stack:
+  alertmanager:
+    enabled: false
 
-kubeEtcd:
-  enabled: false
-kubeControllerManager:
-  enabled: false
-kubeScheduler:
-  enabled: false
-kubeProxy:
-  enabled: false
+  kubeEtcd:
+    enabled: false
 
-grafana:
-  service:
-    type: ClusterIP
-  admin:
-    existingSecret: grafana-admin
-    userKey: admin-user
-    passwordKey: admin-password
-  persistence:
-    enabled: true
-    type: pvc
-    storageClassName: local-path
-    accessModes:
-      - ReadWriteOnce
-    size: 1Gi
+  kubeControllerManager:
+    enabled: false
 
-prometheus:
-  prometheusSpec:
-    retention: 7d
-    retentionSize: 8GB
-    storageSpec:
-      volumeClaimTemplate:
-        spec:
-          storageClassName: local-path
-          accessModes: ["ReadWriteOnce"]
-          resources:
-            requests:
-              storage: 10Gi
+  kubeScheduler:
+    enabled: false
+
+  kubeProxy:
+    enabled: false
+
+  grafana:
+    service:
+      type: ClusterIP
+    admin:
+      existingSecret: grafana-admin
+      userKey: admin-user
+      passwordKey: admin-password
+    persistence:
+      enabled: true
+      type: pvc
+      storageClassName: local-path
+      accessModes:
+        - ReadWriteOnce
+      size: 1Gi
+
+  prometheus:
+    prometheusSpec:
+      retention: 7d
+      retentionSize: 8GB
+      storageSpec:
+        volumeClaimTemplate:
+          spec:
+            storageClassName: local-path
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 10Gi
